@@ -1,20 +1,23 @@
 # LetsEncrypt NIC Wiki
 
-## Конфигурация
+## Unix
+
+### Конфигурация
 
 **[GENERAL]**
 
-| Function      | Description                                                            | Default value                        |
-|---------------|------------------------------------------------------------------------|--------------------------------------|
-| SERVICE_ID    | Идентификатор услуги                                                   | None                                 |
-| ZONE          | Список доменных зон (разделенных запятыми)                             | None                                 |
-| ADMIN_EMAIL   | E-mail администратора certbot                                          | None                                 |
-| TTL           | Время жизни TXT записей                                                | 10                                   |
-| SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                  |
-| RETRIES       | Количество попыток проверки TXT записи                                 | 3                                    |
-| LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | /etc/letsencrypt                     |
-| CERTBOT       | Путь к certbot                                                         | /usr/local/bin/certbot               |
-| LE_LOG        | Путь к логам certbot                                                   | /var/log/letsencrypt/letsencrypt.log |
+| Function      | Description                                                            | Default value                            |
+|---------------|------------------------------------------------------------------------|------------------------------------------|
+| SERVICE_ID    | Идентификатор услуги                                                   | MYSERVICE_ID                             |
+| ZONE          | Список доменных зон (разделенных запятыми)                             | mydomain.ru, *.mydomain.ru, mydomain2.ru |
+| ADMIN_EMAIL   | E-mail администратора certbot                                          | admin@mydomain.ru                        |
+| DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
+| TTL           | Время жизни TXT записей                                                | 10                                       |
+| SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
+| RETRIES       | Количество попыток проверки TXT записи                                 | 3                                        |
+| LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | /etc/letsencrypt                         |
+| CERTBOT       | Путь к certbot                                                         | /usr/local/bin/certbot                   |
+| LE_LOG        | Путь к логам certbot                                                   | /var/log/letsencrypt/letsencrypt.log     |
 
 LE_CONFIG_DIR полезен в том случае, когда для некоторых ресурсов надо выписывать сертификаты по http challenge, а некоторые по dns challenge. В таком случае для dns challenge можно указать путь скажем /etc/letsencrypt-dns, тогда будет создана эта директория и аккаунты, конфиги, сертификаты для dns challenge будут храниться там.
 
@@ -75,6 +78,33 @@ POSTHOOK позволяет в конце запустить ваш скрипт
 | LOG_FILE | Файл журнала                  | main.log      |
 
 Директорией расположения LOG_FILE является директория в которой расположен main. Так что надо указывать только имя файла.
+
+## Windows
+
+### Конфигурация
+
+**[GENERAL]**
+
+| Function      | Description                                                            | Default value                            |
+|---------------|------------------------------------------------------------------------|------------------------------------------|
+| SERVICE_ID    | Идентификатор услуги                                                   | MYSERVICE_ID                             |
+| ZONE          | Список доменных зон (разделенных запятыми)                             | mydomain.ru, *.mydomain.ru, mydomain2.ru |
+| ADMIN_EMAIL   | E-mail администратора certbot                                          | admin@mydomain.ru                        |
+| DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
+| TTL           | Время жизни TXT записей                                                | 10                                       |
+| SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
+| RETRIES       | Количество попыток проверки TXT записи                                 | 3                                        |
+| LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | c:\\\\letsencrypt                        |
+| CERTBOT       | Путь к certbot                                                         | c:\\\\certbot\\\\bin\\\\certbot.exe      |
+| LE_LOG        | Путь к логам certbot                                                   | c:\\\\certbot\\\\log\\\\letsencrypt.log  |
+
+**[WEBSERVER]**
+
+| Function      | Description                                   | Default value                          |
+|---------------|-----------------------------------------------|----------------------------------------|
+| ENABLED       | Флаг активации опции                          | false                                  |
+| TEST_CONFIG   | Команда тестирования конфигуарции веб-сервера | c:\\\\nginx\\\\sbin\\\\nginx -t        |
+| RELOAD_CONFIG | Команда перезапуска веб-сервера               | c:\\\\nginx\\\\sbin\\\\nginx -s reload |
 
 ## Параметры запуска
 
