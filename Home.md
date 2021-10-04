@@ -14,7 +14,6 @@
 | DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
 | TTL           | Время жизни TXT записей                                                | 10                                       |
 | SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
-| RETRIES       | Количество попыток проверки TXT записи                                 | 3                                        |
 | LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | /etc/letsencrypt                         |
 | CERTBOT       | Путь к certbot                                                         | /usr/local/bin/certbot                   |
 | LE_LOG        | Путь к логам certbot                                                   | /var/log/letsencrypt/letsencrypt.log     |
@@ -93,7 +92,6 @@ POSTHOOK позволяет в конце запустить ваш скрипт
 | DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
 | TTL           | Время жизни TXT записей                                                | 10                                       |
 | SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
-| RETRIES       | Количество попыток проверки TXT записи                                 | 3                                        |
 | LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | c:\\\\letsencrypt                        |
 | CERTBOT       | Путь к certbot                                                         | c:\\\\certbot\\\\bin\\\\certbot.exe      |
 | LE_LOG        | Путь к логам certbot                                                   | c:\\\\certbot\\\\log\\\\letsencrypt.log  |
