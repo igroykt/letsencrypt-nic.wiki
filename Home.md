@@ -11,7 +11,7 @@
 | SERVICE_ID    | Идентификатор услуги                                                   | MYSERVICE_ID                             |
 | ZONE          | Список доменных зон (разделенных запятыми)                             | mydomain.ru, *.mydomain.ru, mydomain2.ru |
 | ADMIN_EMAIL   | E-mail администратора certbot                                          | admin@mydomain.ru                        |
-| DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
+| DNS_SERVER    | Список DNS серверов для опроса                                         | 8.8.8.8                                  |
 | TTL           | Время жизни TXT записей                                                | 10                                       |
 | SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
 | LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | /etc/letsencrypt                         |
@@ -89,7 +89,7 @@ POSTHOOK позволяет в конце запустить ваш скрипт
 | SERVICE_ID    | Идентификатор услуги                                                   | MYSERVICE_ID                             |
 | ZONE          | Список доменных зон (разделенных запятыми)                             | mydomain.ru, *.mydomain.ru, mydomain2.ru |
 | ADMIN_EMAIL   | E-mail администратора certbot                                          | admin@mydomain.ru                        |
-| DNS_SERVER    | Список DNS серверов для опроса                                         | ns4-cloud.nic.ru, ns8-cloud.nic.ru...    |
+| DNS_SERVER    | Список DNS серверов для опроса                                         | 8.8.8.8                                  |
 | TTL           | Время жизни TXT записей                                                | 10                                       |
 | SLEEP         | Время ожидания пока TXT запись подхватится публичными DNS серверами    | 120                                      |
 | LE_CONFIG_DIR | Путь к директории для хранения конфигураций и сертификатов LetsEncrypt | c:\\\\letsencrypt                        |
