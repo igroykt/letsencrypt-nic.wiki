@@ -130,7 +130,7 @@ Start-Service -Name wuauserv
 
 #### Метод 2:
 Обновите корневой сертификат удостоверяющего центра.
-Скачайте сертификат: https://it.igro.tech/ISRGRootX1.zip
+Скачайте сертификат: https://letsencrypt.org/certs/isrgrootx1.pem и https://letsencrypt.org/certs/lets-encrypt-r3.pem
 Откройте сертификат и нажмите "Установить сертификат":
 * Расположение хранилища: локальный компьютер
 * Хранилище сертификатов: автоматически выбрать хранилище на основе типа сертификата
@@ -144,7 +144,7 @@ Start-Service -Name wuauserv
 #### Метод 2:
 Если обновление не помогло, то надо попробовать обновить корневой сертификат удостоверяющего центра.
 
-Скачайте сертификат: https://it.igro.tech/ISRGRootX1.zip
+Скачайте сертификат: https://letsencrypt.org/certs/isrgrootx1.pem и https://letsencrypt.org/certs/lets-encrypt-r3.pem
 
 Откройте утилиту “Связка ключей (Keychain)” и перетащите сертификат в раздел “Система (System)”.
 
